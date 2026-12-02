@@ -40,21 +40,21 @@ def count_programs(program: list[str]) -> dict[str, int]:
 
 
 def count_travel(instructions_counter: dict[str, int]) -> int:
-    total_travel = instructions_counter.get("r", 0) * MAX_TRAVEL_BETWEEN_SAME_WAYPOINT
+    order = ROBOTS_WAYPOINT[:1] + ROBOTS_WAYPOINT[:0:-1]
 
-    order = ROBOTS_WAYPOINT[1:][::-1]
-
+    total_travel = 0
     counts_that_are_zero = 0
 
-    for waypoint in order:
+    for index, waypoint in enumerate(order):
         count = instructions_counter.get(waypoint, 0)
 
         if count == 0:
             counts_that_are_zero += 1
         else:
-            total_travel += (NEXT_OFFSET - counts_that_are_zero) + (
-                (count - 1) * MAX_TRAVEL_BETWEEN_SAME_WAYPOINT
-            )
+            total_travel += (
+                (NEXT_OFFSET if index != 0 else MAX_TRAVEL_BETWEEN_SAME_WAYPOINT)
+                - counts_that_are_zero
+            ) + ((count - 1) * MAX_TRAVEL_BETWEEN_SAME_WAYPOINT)
 
             counts_that_are_zero = 0
 
