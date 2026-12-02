@@ -11,7 +11,7 @@ def parse_numbers(data: str) -> list[int]:
 
 
 def count_numbers(numbers: list[int]) -> dict[int, int]:
-    numbers_counter = {}
+    numbers_counter: dict[int, int] = {}
 
     for number in numbers:
         numbers_counter[number] = numbers_counter.get(number, 0) + 1
